@@ -1,0 +1,13 @@
+{
+  "name": "monitorvacinas2",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run sensor\"",
+    "backend": "node backend/server.js",
+    "sensor": "node sensor/sensor.js"
+  },
+  "dependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

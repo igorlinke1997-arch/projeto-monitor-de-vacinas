@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Monitor Vacinas</title>
+</head>
+<body>
+
+<h1>🌡 Monitoramento de Vacinas</h1>
+
+<h2 id="status">Aguardando dados...</h2>
+<h3 id="temp">Temperatura: --</h3>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+  const socket = io("http://localhost:3000");
+
+  socket.on("connect", () => {
+    document.getElementById("status").innerText = "Conectado à Central de Saúde";
+  });
+
+  socket.on("nova_leitura", (data) => {
+    document.getElementById("temp").innerText =
+      "Temperatura: " + data.temperatura + "°C";
+  });
+</script>
+
+</body>
+</html>
